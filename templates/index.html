@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Analisis FPB</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>FPB Iteratif vs Rekursif</h1>
+
+    <form method="POST">
+        <label>Angka A</label>
+        <input type="number" name="a" value="{{if .Show}}{{.A}}{{end}}" required>
+
+        <label>Angka B</label>
+        <input type="number" name="b" value="{{if .Show}}{{.B}}{{end}}" required>
+
+        <button type="submit">Hitung</button>
+    </form>
+
+    {{if .Show}}
+    <div class="result">
+        <h2>Hasil Analisis</h2>
+        
+        <p>
+            <b>INPUT:</b>
+            {{.A}} dan {{.B}}
+        </p>
+
+        <p>
+            <b>FPB:</b>
+            <span style="font-size: 1.5em; color: #0984e3;">{{.GCD}}</span>
+        </p>
+
+        <p>
+            <b>RUNNING TIME ITERATIF:</b>
+            {{.TimeIter}} detik
+        </p>
+
+        <p>
+            <b>RUNNING TIME REKURSIF:</b>
+            {{.TimeRec}} detik
+        </p>
+
+        <div class="note">
+            Iteratif menggunakan memori O(1), sedangkan 
+            rekursif menggunakan call stack O(log n).
+        </div>
+    </div>
+    {{end}}
+</div>
+
+</body>
+</html>
